@@ -1,7 +1,7 @@
 # <img src="docs/icon.png" width="28" height="28" alt="RebirthRoot app icon"> RebirthRoot
 
 In-memory Android root front end built with Shizuku and optional KernelSU-compatible SU-manager handoff.
-Release: **v1.2** (versionCode 17)
+Release: **v1.2.1** (versionCode 18)
 
 It supports two exploit methods:
 
@@ -22,6 +22,12 @@ It supports two exploit methods:
     <td align="center"><a href="docs/screenshots/root-terminal.jpg"><img src="docs/screenshots/root-terminal.jpg" width="230" alt="RebirthRoot Root terminal with an inline uid-0 shell prompt"></a><br><sub><b>Root terminal</b> — inline prompt</sub></td>
   </tr>
 </table>
+
+## What's new in v1.2.1
+
+- **Keep root alive after stopping Shizuku** — after a successful CVE-2026-143466 root, a new note after the steps offers **Move the open trigger sockets to a root-owned holder**. The button duplicates the engine's open trigger-socket file descriptors into a detached uid 0 holder. Stopping Shizuku or turning off USB debugging no longer closes the stale UAF sockets, so it no longer panics the phone. The holder lasts until reboot.
+- **Verified** by killing the original engine and by turning USB debugging off (Shizuku died, ADB reconnected) without a reboot. This holder option applies to the new 143466 method only; the old method still needs a reboot to clear stale state.
+- Screenshots: [Keep root alive note](docs/screenshots/keep-root-alive.png) · [Root-owned holder active](docs/screenshots/keep-root-alive-active.png).
 
 ## What's new in v1.2
 
@@ -105,8 +111,9 @@ The kernel source used for the offsets is the exact NothingOSS commit in the cre
 4. Tap **Exploit** (Step 3). If it is not ready yet, the **Exploit anyway** dialog explains the risk. A failed attempt requires a reboot.
 5. In **Assign root to a manager** (Step 4), choose the SU manager and tap **Assign root**.
 6. Once rooted, open **Root terminal** from the bottom tab to type commands.
+7. If you use **CVE-2026-143466** and might stop Shizuku or turn off USB debugging while root is active, tap **Move the open trigger sockets to a root-owned holder** in the **Keep root alive** note after the steps. The holder keeps the stale trigger sockets open (uid 0, detached) until reboot. Without it, shutting down Shizuku can panic the phone.
 
-Shizuku must be running. A reboot clears root. The readiness card is intentionally hidden while a root session is active.
+Shizuku must be running. A reboot clears root. The readiness card is intentionally hidden while a root session is active. The socket holder is a lifetime fix, not a graceful unroot: reboot is still the clean way to clear the root session.
 
 ## Build
 
@@ -114,7 +121,7 @@ Shizuku must be running. A reboot clears root. The readiness card is intentional
 ./build.sh
 ```
 
-The exploit source is compiled with the Android NDK via `exploit/build.sh`.
+The exploit source is compiled with the Android NDK via `exploit/build.sh`. The active CVE-2026-143466 engine source is maintained in [xplicit-dev/CVE-2026-143466-UAR-Android](https://github.com/xplicit-dev/CVE-2026-143466-UAR-Android); its Pong build is bundled as `pwn_stage_143466`. `exploit/build.sh` also builds `socket_holder.c`.
 
 ## Credits
 

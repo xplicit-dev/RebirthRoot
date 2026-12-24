@@ -718,6 +718,65 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- Root-session socket holder -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/socketHolderCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/stroke"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            style="@style/CardEyebrow"
+                            android:text="Keep root alive" />
+
+                        <TextView
+                            android:id="@+id/socketHolderStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="Trigger sockets are not held"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/socketHolderDetail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:lineSpacingExtra="2dp"
+                            android:text="Stopping Shizuku or turning off USB debugging while root is active can panic the phone. Move the trigger sockets first if you need to do that."
+                            android:textColor="@color/text_muted"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSocketHolder"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:minHeight="44dp"
+                            android:text="Move the open trigger sockets to a root-owned holder"
+                            android:textAllCaps="false"
+                            android:textColor="@color/btn_danger_text"
+                            android:textSize="12sp"
+                            app:cornerRadius="14dp"
+                            app:strokeColor="@color/btn_danger_stroke" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <TextView
                     style="@style/CardEyebrow"
                     android:layout_marginStart="4dp"

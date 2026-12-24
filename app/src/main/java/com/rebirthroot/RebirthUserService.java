@@ -124,6 +124,16 @@ public class RebirthUserService extends IRebirthService.Stub {
     }
 
     @Override
+    public int getPwnPid() {
+        String marker = readText("/data/local/tmp/rebirthroot/pwn_stage.pid", 64).trim();
+        try {
+            return Integer.parseInt(marker);
+        } catch (Throwable ignored) {
+            return -1;
+        }
+    }
+
+    @Override
     public String runSuCommand(String command) {
         if (command == null || command.isEmpty()) return "SU_EMPTY";
         StringBuilder out = new StringBuilder();
